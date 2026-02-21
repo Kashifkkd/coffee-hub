@@ -39,8 +39,12 @@ function scrollToAndClose(
   lenis: ReturnType<typeof useLenis>,
   onClose: () => void
 ) {
-  lenis?.scrollTo(href, { offset: 0 });
   onClose();
+  // Scroll after drawer has closed so body overflow is restored and Lenis can scroll
+  const t = setTimeout(() => {
+    lenis?.scrollTo(href, { offset: -80 });
+  }, 450);
+  return () => clearTimeout(t);
 }
 
 export function Navbar() {
