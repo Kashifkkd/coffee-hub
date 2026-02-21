@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coffee Hub
+
+A premium, coffee-focused marketing site for a specialty café. Built with Next.js, smooth scrolling, and a custom design system.
+
+## Features
+
+- **Home:** Hero, craft section, origin/sourcing, featured menu carousel, signature experience, gallery, quote section, testimonials
+- **Full menu page** (`/menu`) with detailed category view
+- **Offers drawer** (navbar) and **full-screen mobile menu** (shadcn/Vaul)
+- **Sticky WhatsApp** button (configurable number)
+- **Custom cursor** on desktop, Lenis smooth scroll, Framer Motion animations
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **Tailwind CSS 4**, design tokens (espresso, cream, caramel, foam)
+- **Framer Motion** — scroll and hover animations
+- **Lenis** + GSAP ScrollTrigger — smooth scrolling
+- **shadcn/ui** (Radix, Vaul) — drawers, components
+- **Lucide React** — icons
+- **Cormorant Garamond** + **DM Sans** — typography
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm, yarn, pnpm, or bun
+
+### Install and run
 
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### Optional: WhatsApp button
 
-To learn more about Next.js, take a look at the following resources:
+Set your number so the sticky WhatsApp button links correctly:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+# .env.local
+NEXT_PUBLIC_WHATSAPP_NUMBER=919876543210
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use country code + number, no spaces or `+`. If unset, the button uses a placeholder.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/` — routes (`page.tsx`, `menu/`, `layout.tsx`, `globals.css`)
+- `components/` — `layout` (Navbar, Footer), `sections` (Hero, FeaturedMenu, etc.), `cursor`, `motion`, `ui` (shadcn)
+- `lib/` — Lenis provider, menu data, utils
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+Deploy on [Vercel](https://vercel.com) (or any Node host). No extra config needed; set `NEXT_PUBLIC_WHATSAPP_NUMBER` in the project environment if you use the WhatsApp button.
