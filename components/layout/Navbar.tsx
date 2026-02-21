@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 import { useLenis } from "@/lib/lenis-provider";
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerHeader,
   DrawerTitle,
@@ -251,27 +250,30 @@ export function Navbar() {
               <div className="mx-auto mt-6 h-1.5 w-12 shrink-0 rounded-full bg-[var(--cream)]/30" />
               <nav className="flex flex-1 flex-col justify-center gap-2 px-8 pb-24 pt-8">
                 {LINKS.map(({ href, label }) => (
-                  <DrawerClose asChild key={href}>
-                    <Link
-                      href={isHome ? href : `/${href}`}
-                      className={cn(
-                        "relative rounded-xl py-4 pl-5 pr-5 text-left font-editorial text-xl font-medium tracking-wide text-[var(--cream)] transition-colors hover:bg-white/10",
-                        isHome && activeId === href.slice(1) && "bg-white/5"
-                      )}
-                      onClick={(e) => {
-                        if (isHome) {
-                          e.preventDefault();
-                          scrollToAndClose(href, lenis, () => setMobileOpen(false));
-                        }
+                  <Link
+                    key={href}
+                    href={isHome ? href : `/#${href.slice(1)}`}
+                    className={cn(
+                      "relative rounded-xl py-4 pl-5 pr-5 text-left font-editorial text-xl font-medium tracking-wide text-[var(--cream)] transition-colors hover:bg-white/10",
+                      isHome && activeId === href.slice(1) && "bg-white/5"
+                    )}
+                    onClick={(e) => {
+                      if (isHome) {
+                        e.preventDefault();
                         setMobileOpen(false);
-                      }}
-                    >
-                      {activeId === href.slice(1) && (
-                        <span className="absolute left-0 top-1/2 h-8 w-0.5 -translate-y-1/2 rounded-full bg-[var(--caramel)]" />
-                      )}
-                      {label}
-                    </Link>
-                  </DrawerClose>
+                        setTimeout(() => {
+                          lenis?.scrollTo(href, { offset: -80 });
+                        }, 450);
+                      } else {
+                        setMobileOpen(false);
+                      }
+                    }}
+                  >
+                    {activeId === href.slice(1) && (
+                      <span className="absolute left-0 top-1/2 h-8 w-0.5 -translate-y-1/2 rounded-full bg-[var(--caramel)]" />
+                    )}
+                    {label}
+                  </Link>
                 ))}
               </nav>
             </DrawerContent>
